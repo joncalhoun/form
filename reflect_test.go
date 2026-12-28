@@ -53,6 +53,23 @@ func Test_fields(t *testing.T) {
 				},
 			},
 		}, {
+			name: "skip unexported fields",
+			arg: struct {
+				private string
+				nested  address
+				hidden  *address
+				Name    string
+			}{private: "secret", Name: "Jane"},
+			want: []field{
+				{
+					Name:        "Name",
+					Label:       "Name",
+					Placeholder: "Name",
+					Type:        "text",
+					Value:       "Jane",
+				},
+			},
+		}, {
 			name: "simple with ignored",
 			arg: struct {
 				Name    string
